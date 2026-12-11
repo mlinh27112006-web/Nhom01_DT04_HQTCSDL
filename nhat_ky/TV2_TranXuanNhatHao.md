@@ -42,3 +42,4 @@
 
 Xác nhận: **Trần Xuân Nhật Hào** – ngày 20/12/2026
 - 11/12: Clone repo, cấu hình Git, đọc 01_schema.sql (Phần 1: 4 bảng danh mục).
+- 11/12: Chạy thử 01_schema.sql thành công trên PostgreSQL 18 (8 bảng), xuất ERD 8 bảng (hinh_anh/ERD_8_bang.png).
