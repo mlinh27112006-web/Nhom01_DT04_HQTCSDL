@@ -19,7 +19,7 @@
 ### Chi tiết các mốc ngày thực hiện:
 - **Ngày 07/12/2026:** Thống nhất bộ bẫy dữ liệu kiểm thử cho 8 bảng với cả nhóm.
 - **Ngày 08/12/2026:** Bắt đầu làm Git — clone repository GitHub về máy cá nhân, cập nhật và push nhật ký cá nhân đợt 1.
-- **Ngày 12/12/2026:** Hoàn thiện 4 bảng nghiệp vụ trong `01_schema.sql` và tệp `02_data.sql` (260 giao dịch sinh bằng `generate_series` xác định), push lên Git.
+- **Ngày 12/12/2026:** Hoàn thiện 4 bảng nghiệp vụ trong `01_schema.sql` và tệp `02_data.sql` (260 giao dịch sinh bằng `generate_series` xác định), push lên Git. Đã kiểm tra: 4 bảng và 02_data.sql đã có trên repo, chạy thử không lỗi.
 - **Ngày 15/12/2026:** Viết và push thủ tục `sp_mo_lop_hoc_phan_hang_loat` (dùng `DEFAULT`, `INOUT`, `FOREACH`) và hàm `fn_kiem_tra_giao_tiet` (`IMMUTABLE STRICT`) lên Git.
 - **Ngày 17/12/2026:** Đẩy 12 ca kiểm thử vào `07_tests.sql`, hoàn thiện Mục 3.3 báo cáo và cập nhật Slide 5, Slide 8 (phải).
 - **Ngày 19/12/2026:** Tham gia họp Google Meet quay video thuyết trình (Slide 5, 8 phải) và demo dữ liệu 260 dòng + mở lớp hàng loạt.
