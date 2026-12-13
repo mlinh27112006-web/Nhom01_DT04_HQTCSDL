@@ -5,8 +5,7 @@
 - **Đợt 2 (10/12 – 12/12/2026 – Đẩy lược đồ & dữ liệu):** TV2 (Hào) và TV3 (An) push `01_schema.sql` và `02_data.sql`; các thành viên cập nhật nhật ký tiến độ.
 - **Đợt 3 (13/12 – 15/12/2026 – Đẩy mã nguồn SQL/PL/pgSQL):** Từng thành viên tự commit & push phần đối tượng đứng tên `-- Tac gia:` của mình (`03_queries_views.sql`, `04_procedures.sql`, `05_functions.sql`, `06_triggers.sql`).
 - **Đợt 4 (16/12 – 18/12/2026 – Đẩy kiểm thử, sao lưu & Slide):** Từng người push ca kiểm thử cá nhân vào `07_tests.sql` (`43/43 ĐẠT`), TV6 hoàn tất sao lưu `nhom01.backup` và cả nhóm hoàn thiện Slide phân công.
-- **Đợt 5 (19/12 – 20/12/2026 – HẠN CUỐI CHỐT GIT & QUAY VIDEO):**
-  - **19/12/2026:** Họp Google Meet quay video thuyết trình + demo 15 phút (mỗi người thuyết minh phần của mình).
+- **Đợt 5 (20/12/2026 – HẠN CUỐI CHỐT GIT):**
   - **Trước 21:00 ngày 20/12/2026 (Hạn cuối):** Tất cả 6 thành viên commit & push nhật ký cá nhân hoàn chỉnh lần cuối; Nhóm trưởng xuất `git_log.txt` để đóng gói nộp bài chuẩn bị thi ngày `24/12/2026`.
 
 ## 2. Thiết lập lần đầu (Ngày 08/12/2026 – mỗi người tự chạy trên máy)
