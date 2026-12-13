@@ -14,7 +14,7 @@
 | 1 | **08/12/2026** | Clone repo Git về máy cá nhân, cấu hình tài khoản Git và push nhật ký khởi động đợt 1. | Tạo repo GitHub chung, phân quyền 6 thành viên và bắt đầu đẩy Git. |
 | 2–3 | 10/12 – 15/12/2026 | **14/12:** Viết và push `mv_thong_ke_dang_ky_lhp` + Q4–Q6 đệ quy `WITH RECURSIVE` (`03_queries_views.sql`).<br>**15/12:** Viết và push `trg_before_upd_lop_hp` (`06_triggers.sql`). | Hoàn thiện lược đồ 8 bảng, dữ liệu 260 dòng, 7 truy vấn, 2 view, 3 thủ tục, 4 hàm, 3 trigger trên Git. |
 | 4 | 16/12 – 18/12/2026 | Viết ca kiểm thử MV & Trigger 3 (`07_tests.sql`), xuất sao lưu `pg_dump -Fc` (`nhom01.backup`), phục hồi thử `pg_restore`, hoàn thiện Chương 6–7 báo cáo và Slide 6 (phải), 10 (phải), 11. | Chạy 43 ca kiểm thử ĐẠT, sao lưu `nhom01.backup`, hoàn thiện báo cáo PDF và Slide 12 trang. |
-| 5 |  20/12/2026 *(Hạn cuối)* | **19/12:** Tham gia họp Google Meet quay video thuyết trình & demo 15p.<br>**20/12:** Commit/push nhật ký cá nhân hoàn chỉnh lần cuối trước hạn cuối. | Quay video demo 15p, chốt lịch sử Git (`git_log.txt`) và đóng gói `NHOM01_DT04.zip` chuẩn bị thi `24/12`. |
+| 5 |  20/12/2026 *(Hạn cuối)* | **20/12:** Commit/push nhật ký cá nhân hoàn chỉnh lần cuối trước hạn cuối. | Quay video demo 15p, chốt lịch sử Git (`git_log.txt`) và đóng gói `NHOM01_DT04.zip` chuẩn bị thi `24/12`. |
 
 ### Chi tiết các mốc ngày thực hiện:
 - **Ngày 07/12/2026:** Thống nhất thiết kế truy vấn đệ quy `WITH RECURSIVE` cho cây học phần học trước và quy trình sao lưu với cả nhóm.
