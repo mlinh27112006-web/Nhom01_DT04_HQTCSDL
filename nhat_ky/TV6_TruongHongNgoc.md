@@ -19,8 +19,8 @@
 ### Chi tiết các mốc ngày thực hiện:
 - **Ngày 07/12/2026:** Thống nhất thiết kế truy vấn đệ quy `WITH RECURSIVE` cho cây học phần học trước và quy trình sao lưu với cả nhóm.
 - **Ngày 08/12/2026:** Bắt đầu làm Git — clone repository GitHub về máy cá nhân, cập nhật và push nhật ký cá nhân đợt 1.
-- **Ngày 14/12/2026:** Hoàn thiện và push `mv_thong_ke_dang_ky_lhp` (kèm `UNIQUE INDEX`) và truy vấn Q4–Q6 (`03_queries_views.sql`) lên Git.
-- **Ngày 15/12/2026: Viết và hoàn thiện trigger trg_before_upd_lop_hp (BEFORE UPDATE, dùng OLD/NEW) trong 06_triggers.sql.` lên Git.
-- **Ngày 18/12/2026:** Chạy `pg_dump -Fc` tạo tệp sao lưu `nhom01.backup`, diễn tập phục hồi sang CSDL trống bằng `pg_restore`, hoàn thiện Chương 6–7 báo cáo và Slide 6 (phải), 10 (phải), 11.
-- **Ngày 20/12/2026 (Hạn cuối):** Rà soát và push bản nhật ký cá nhân hoàn chỉnh lên Git.
-
+- **Ngày 14/12/2026:** Push mv_thong_ke_dang_ky_lhp và Q4–Q6 đệ quy lên Git.
+- **Ngày 15/12/2026:** Viết trigger trg_before_upd_lop_hp (BEFORE UPDATE, dùng OLD/NEW).
+- **Ngày 18/12/2026:** Viết ca kiểm thử MV và Trigger 3 (TV6_kiem_thu.sql). Chưa kịp push, push bù ngày 20/12.
+- **Ngày 19/12/2026:** Tham gia họp Google Meet quay video thuyết trình và demo.
+- **Ngày 20/12/2026:** Push bù TV6_kiem_thu.sql, chốt nhật ký cá nhân.
