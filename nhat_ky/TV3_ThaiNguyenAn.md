@@ -23,4 +23,5 @@
 - **Ngày 15/12/2026:** Viết và push thủ tục `sp_mo_lop_hoc_phan_hang_loat` (dùng `DEFAULT`, `INOUT`, `FOREACH`) và hàm `fn_kiem_tra_giao_tiet` (`IMMUTABLE STRICT`) lên Git.Đã kiểm tra
 - **Ngày 17/12/2026:** Đẩy 12 ca kiểm thử vào `07_tests.sql`, hoàn thiện Mục 3.3 báo cáo và cập nhật Slide 5, Slide 8 (phải).đã kiểm tra
 - **Ngày 20/12/2026 (Hạn cuối):** Rà soát và push bản nhật ký cá nhân hoàn chỉnh lên Git.Chốt nhật ký cuối
+-**Đã sửa 23/12
 
