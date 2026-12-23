@@ -24,4 +24,3 @@
 - **Ngày 17/12/2026:** Đẩy ca kiểm thử vào `07_tests.sql`, hoàn thiện Mục 3.1–3.2 báo cáo và cập nhật Slide 4, Slide 8 (trái).
 - **Ngày 20/12/2026 (Hạn cuối):** Rà soát và push bản nhật ký cá nhân hoàn chỉnh lên Git.
 
-- 14/12: Kiểm thử sp_huy_dang_ky_hoc_phan (hủy thành công, sĩ số LHP027 6→5, lỗi KHONG_TIM_THAY khi đăng ký đã hủy) và fn_tinh_tong_tin_chi_hk (SV001/HK16: 6 trước hủy, 3 sau hủy; lỗi SV_KHONG_TON_TAI, HOC_KY_KHONG_TON_TAI): đều đạt. Hai đối tượng đã có trong 04_procedures.sql và 05_functions.sql.
