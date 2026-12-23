@@ -127,5 +127,9 @@ CALL kt($q$trg_before_upd_lop_hp$q$, $q$Vi phạm: đổi môn$q$,
   $q$UPDATE lop_hoc_phan SET ma_mh='IT1001' WHERE ma_lhp='LHP119'$q$,
   $q$R12$q$, $q$%[R12]%$q$, NULL, NULL);
 
+CALL kt($q$trg_before_ins_dang_ky$q$, $q$R10: DELETE quá hạn$q$,
+  $q$DELETE FROM dang_ky_hoc WHERE mssv='24CT024' AND ma_lhp='LHP111'$q$,
+  $q$R10$q$, $q$%[R10]%$q$, NULL, $q$UPDATE hoc_ky SET ngay_bat_dau=CURRENT_DATE-10, han_huy_dang_ky=CURRENT_DATE-1 WHERE ma_hk='2026-1'$q$);
+
 SELECT danh_gia, count(*) FROM ket_qua_kiem_thu GROUP BY danh_gia;
 SELECT stt, doi_tuong, loai_ca, thuc_te, danh_gia FROM ket_qua_kiem_thu ORDER BY stt;

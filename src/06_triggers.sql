@@ -13,11 +13,19 @@ BEGIN
 END $$;
 
 -- Tac gia: Tô Thị Mai Linh
--- Chan ca INSERT va UPDATE truc tiep (R4-R10, R13)
+-- Chan ca INSERT, UPDATE va DELETE truc tiep (R4-R10, R13)
 CREATE OR REPLACE FUNCTION fn_trg_before_ins_dang_ky()
 RETURNS TRIGGER LANGUAGE plpgsql AS $$
 DECLARE v RECORD; v_thieu TEXT;
 BEGIN
+  -- R10: xoa dang ky con hieu luc cung chi duoc trong han
+  IF TG_OP='DELETE' THEN
+    IF OLD.trang_thai='DA_DANG_KY' AND NOT EXISTS (SELECT 1 FROM hoc_ky WHERE ma_hk=OLD.ma_hk
+                   AND trang_thai='DANG_MO' AND CURRENT_DATE <= han_huy_dang_ky) THEN
+      RAISE EXCEPTION 'TRIGGER CHẶN [R10]: Đã quá hạn hủy của học kỳ %.', OLD.ma_hk;
+    END IF;
+    RETURN OLD;
+  END IF;
   -- R10: chuyen sang DA_HUY chi trong han
   IF TG_OP='UPDATE' AND OLD.trang_thai='DA_DANG_KY' AND NEW.trang_thai='DA_HUY' THEN
     IF NOT EXISTS (SELECT 1 FROM hoc_ky WHERE ma_hk=OLD.ma_hk AND trang_thai='DANG_MO'
@@ -70,7 +78,7 @@ END $$;
 DROP TRIGGER IF EXISTS trg_before_ins_dang_ky ON dang_ky_hoc;
 -- Tac gia: Tô Thị Mai Linh
 CREATE TRIGGER trg_before_ins_dang_ky
-BEFORE INSERT OR UPDATE OF mssv, ma_mh, ma_hk, ma_lhp, trang_thai ON dang_ky_hoc
+BEFORE INSERT OR UPDATE OF mssv, ma_mh, ma_hk, ma_lhp, trang_thai OR DELETE ON dang_ky_hoc
 FOR EACH ROW EXECUTE FUNCTION fn_trg_before_ins_dang_ky();
 
 -- Tac gia: Tô Thị Mai Linh  (R11)

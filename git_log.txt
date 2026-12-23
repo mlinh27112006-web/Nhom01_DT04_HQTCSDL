@@ -1,0 +1,326 @@
+﻿commit 83a0923f08cbbc966492cd5e59c8bd9081b142e1
+Author: Tô Thị Mai Linh <mlinh27112006@gmail.com>
+Date:   2026-12-15
+
+    TV5 (To Thi Mai Linh): cap nhat 2 trigger dang_ky_hoc_phan va nhat ky 15/12
+
+ src/06_triggers.sql | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit f3b0d9d5271b4985025b7fd9907d13b92a60d8e0
+Author: Thái Nguyên An <nguyenandn2006@gmail.com>
+Date:   2026-12-15
+
+    TV3 (Thái Nguyên An): cap nhat tien do 15/12
+
+ nhat_ky/TV3_ThaiNguyenAn.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e682fd5aae6ad4e411f72145098b787ce6a7fb08
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-15
+
+    TV6 (Trương Hồng Ngọc): cap nhat tien do 15/12
+    
+    Corrected the wording of the entry for December 15, 2026, regarding the trigger in 06_triggers.sql.
+
+ nhat_ky/TV6_TruongHongNgoc.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 66b75ce013d80f836e73fcb70dff7fff758afa68
+Author: Thái Nguyên An <nguyenandn2006@gmail.com>
+Date:   2026-12-14
+
+    TV3 (Thái Nguyên An): them ma nguon ca nhan
+
+ nguyenandn2006-bot/TV3_01_schema_nghiep_vu.sql | 54 ++++++++++++++
+ nguyenandn2006-bot/TV3_kiem_thu.sql            | 98 ++++++++++++++++++++++++++
+ nguyenandn2006-bot/TV3_thu_tuc_va_ham.sql      | 87 +++++++++++++++++++++++
+ 3 files changed, 239 insertions(+)
+
+commit ef1b434dba050c7444a46a4de625f96c24cc761b
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-14
+
+    TV6 (Trương Hồng Ngọc): mv_thong_ke_dang_ky_lhp va Q4-Q6 de quy 14/12
+
+ hongngoc060301-arch/TV6_mv_dequy_va_trigger3.sql | 147 +++++++++++++++++++++++
+ 1 file changed, 147 insertions(+)
+
+commit 51f34bf3e961b3b197ae5e7625d88fed4c430e8e
+Author: Trần Xuân Nhật Hào <haolmht202@gmail.com>
+Date:   2026-12-14
+
+    nhat ky: TV2 Hao - cap nhat tien do ngay 14/12
+
+ nhat_ky/TV2_TranXuanNhatHao.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 3a7f84fb6f8c90f401e15ff574481fbe7d76cfa7
+Author: Tô Thị Mai Linh <mlinh27112006@gmail.com>
+Date:   2026-12-14
+
+    Cap nhat nhat ky
+
+ nhat_ky/TV6_TruongHongNgoc.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 03bc46d7ff0a9443ba9f87ef1b5c6d4e033ee973
+Author: Tô Thị Mai Linh <mlinh27112006@gmail.com>
+Date:   2026-12-14
+
+    TV5 (To Thi Mai Linh): khoi phuc khung thu muc va cap nhat nhat ky
+
+ nhat_ky/HUONG_DAN_GIT.md       |  3 +--
+ nhat_ky/TV1_VoThiThanhNgan.md  | 18 +-----------------
+ nhat_ky/TV2_TranXuanNhatHao.md | 20 +-------------------
+ nhat_ky/TV3_ThaiNguyenAn.md    | 19 +------------------
+ nhat_ky/TV4_PhanThanhTruc.md   | 19 +------------------
+ nhat_ky/TV5_ToThiMaiLinh.md    | 19 +------------------
+ nhat_ky/TV6_TruongHongNgoc.md  | 19 +------------------
+ 7 files changed, 7 insertions(+), 110 deletions(-)
+
+commit a14144729349bb59189b3f90c7ca3707fc2e6c20
+Author: Tô Thị Mai Linh <mlinh27112006@gmail.com>
+Date:   2026-12-14
+
+    TV5 (To Thi Mai Linh): khoi phuc lai cac thu muc bi xoa nham o commit truoc
+
+ Carwyn05_ThanhNgan/TV1_kiem_thu.sql               | 140 +++++
+ Carwyn05_ThanhNgan/TV1_sp_dang_ky_hoc_phan.sql    | 198 +++++++
+ color-999_ThanhTruc/TV4_hai_ham_CLO3.sql          | 152 ++++++
+ color-999_ThanhTruc/TV4_kiem_thu.sql              |  57 ++
+ hinh_anh/ERD_8_bang.png                           | Bin 0 -> 160189 bytes
+ mlinh27112006-web/TV5_kiem_thu.sql                | 156 ++++++
+ mlinh27112006-web/TV5_view_truyvan_va_trigger.sql | 252 +++++++++
+ nhat_ky/HUONG_DAN_GIT.md                          |  33 ++
+ nhat_ky/NHAT_KY_CHUNG.md                          |  24 +
+ nhat_ky/README.md                                 |   9 +
+ nhat_ky/TV1_VoThiThanhNgan.md                     |  42 ++
+ nhat_ky/TV2_TranXuanNhatHao.md                    |  45 ++
+ nhat_ky/TV3_ThaiNguyenAn.md                       |  43 ++
+ nhat_ky/TV4_PhanThanhTruc.md                      |  42 ++
+ nhat_ky/TV6_TruongHongNgoc.md                     |  43 ++
+ nhathao200203/TV2_01_schema_danh_muc.sql          |  49 ++
+ nhathao200203/TV2_kiem_thu.sql                    |  85 +++
+ nhathao200203/TV2_thu_tuc_va_ham.sql              |  88 ++++
+ nhom01.backup                                     | Bin 0 -> 61667 bytes
+ src/01_schema.sql                                 | 107 ++++
+ src/02_data.sql                                   | 211 ++++++++
+ src/04_procedures.sql                             | 313 +++++++++++
+ src/05_functions.sql                              | 205 ++++++++
+ src/06_triggers.sql                               | 196 +++++++
+ src/07_tests.sql                                  | 605 ++++++++++++++++++++++
+ src/README.md                                     |  42 ++
+ 26 files changed, 3137 insertions(+)
+
+commit 06f9bf42f5ce14e34071538de433b2b9bcc6edb4
+Author: Tô Thị Mai Linh <mlinh27112006@gmail.com>
+Date:   2026-12-13
+
+    TV5 (To Thi Mai Linh): day view thoi khoa bieu va truy van Q1-Q3
+
+ Carwyn05_ThanhNgan/TV1_kiem_thu.sql               | 140 -----
+ Carwyn05_ThanhNgan/TV1_sp_dang_ky_hoc_phan.sql    | 198 -------
+ color-999_ThanhTruc/TV4_hai_ham_CLO3.sql          | 152 ------
+ color-999_ThanhTruc/TV4_kiem_thu.sql              |  57 --
+ hinh_anh/ERD_8_bang.png                           | Bin 160189 -> 0 bytes
+ mlinh27112006-web/TV5_kiem_thu.sql                | 156 ------
+ mlinh27112006-web/TV5_view_truyvan_va_trigger.sql | 252 ---------
+ nhat_ky/HUONG_DAN_GIT.md                          |  33 --
+ nhat_ky/NHAT_KY_CHUNG.md                          |  24 -
+ nhat_ky/README.md                                 |   9 -
+ nhat_ky/TV1_VoThiThanhNgan.md                     |  42 --
+ nhat_ky/TV2_TranXuanNhatHao.md                    |  45 --
+ nhat_ky/TV3_ThaiNguyenAn.md                       |  43 --
+ nhat_ky/TV4_PhanThanhTruc.md                      |  42 --
+ nhat_ky/TV6_TruongHongNgoc.md                     |  43 --
+ nhathao200203/TV2_01_schema_danh_muc.sql          |  49 --
+ nhathao200203/TV2_kiem_thu.sql                    |  85 ---
+ nhathao200203/TV2_thu_tuc_va_ham.sql              |  88 ----
+ nhom01.backup                                     | Bin 61667 -> 0 bytes
+ src/01_schema.sql                                 | 107 ----
+ src/02_data.sql                                   | 211 --------
+ src/04_procedures.sql                             | 313 -----------
+ src/05_functions.sql                              | 205 --------
+ src/06_triggers.sql                               | 196 -------
+ src/07_tests.sql                                  | 605 ----------------------
+ src/README.md                                     |  42 --
+ 26 files changed, 3137 deletions(-)
+
+commit ec8b79aa2ecbdccc2aab8d9cd99de92c96c2843b
+Author: Thái Nguyên An <nguyenandn2006@gmail.com>
+Date:   2026-12-12
+
+    TV3 (Thai Nguyen An): hoan thanh moc 12/12 - 4 bang nghiep vu va 02_data.sql
+
+ nhat_ky/TV3_ThaiNguyenAn.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 341d0c90ad96c997ae8f33a45c49af68240eb89e
+Author: Trần Xuân Nhật Hào <haolmht202@gmail.com>
+Date:   2026-12-11
+
+    nhat ky: TV2 Tran Xuan Nhat Hao - cap nhat tien do ngay 11/12 (ERD)
+
+ nhat_ky/TV2_TranXuanNhatHao.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 34bb57a4be2457c3d074e2476cf497928d923033
+Author: Trần Xuân Nhật Hào <haolmht202@gmail.com>
+Date:   2026-12-11
+
+    ERD: TV2 Tran Xuan Nhat Hao - them anh ERD 8 bang ngay 11/12
+
+ hinh_anh/ERD_8_bang.png | Bin 0 -> 160189 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 887401e00436b0d0b40d1b5441d1f5527d7ebedc
+Author: Trần Xuân Nhật Hào <haolmht202@gmail.com>
+Date:   2026-12-11
+
+    nhat ky: TV2 Hao - cap nhat tien do ngay 11/12
+
+ nhat_ky/TV2_TranXuanNhatHao.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+commit 3a6119ad1a22f5072bc2dfa40362d9a17dda6649
+Author: nguyenandn2006-bot <nguyenandn2006@gmail.com>
+Date:   2026-12-08
+
+    TV3 (Thái Nguyên An): khoi tao nhat ky ngay 08/12"
+
+ nhat_ky/TV3_ThaiNguyenAn.md | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+commit 41fd06262680e3e29a4c925dc1bd62cb2fbda882
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-08
+
+    TV6 (Trương Hồng Ngọc): khoi tao nhat ky ngay 08/12
+
+ nhat_ky/TV6_TruongHongNgoc.md | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+commit 53a0f9606121a5ec5e591e386b122c54b27b1c52
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-08
+
+    Delete nhat_ky/TV6_TruongHongNgoc.md
+
+ nhat_ky/TV6_TruongHongNgoc.md | 43 -------------------------------------------
+ 1 file changed, 43 deletions(-)
+
+commit e32ed5ed3bd9ebe03bd024f2420068b1902f127e
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-08
+
+    Add files via upload
+    
+    TV6 (Trương Hồng Ngọc): khoi tao nhat ky ngay 08/12
+
+ nhat_ky/TV6_TruongHongNgoc.md | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+commit 616e646a06989e608a529b3e409f0fdc0454bfa7
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-08
+
+    Delete nhat_ky/TV6_TruongHongNgoc.md
+
+ nhat_ky/TV6_TruongHongNgoc.md | 43 -------------------------------------------
+ 1 file changed, 43 deletions(-)
+
+commit 1e2613f3d1d0dd4209a595462048ed85e1705706
+Author: Phan Thanh Truc <thanhtrucstsk@gmail.com>
+Date:   2026-12-08
+
+    TV4 (Phan Thanh Truc): khoi tao nhat ky va ma nguon ca nhan 08/12
+
+ color-999_ThanhTruc/TV4_hai_ham_CLO3.sql | 152 +++++++++++++++++++++++++++++++
+ color-999_ThanhTruc/TV4_kiem_thu.sql     |  57 ++++++++++++
+ nhat_ky/TV4_PhanThanhTruc.md             |  42 +++++++++
+ 3 files changed, 251 insertions(+)
+
+commit 18cde547877676bd264b6733bee5fccf080a710d
+Author: hongngoc060301-arch <hongngoc060301@gmail.com>
+Date:   2026-12-08
+
+    Add files via upload
+
+ nhat_ky/TV6_TruongHongNgoc.md | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+commit 4e3b1b0699bb2a01c1924620eecdb3ebaad104d1
+Author: nhathao200203 <157106779+nhathao200203@users.noreply.github.com>
+Date:   2026-12-08
+
+    Add files via upload
+
+ nhat_ky/TV2_TranXuanNhatHao.md | 43 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+commit 1d48c2f786671e568a4ff79b2cb58d7df9d147b2
+Author: nhathao200203 <157106779+nhathao200203@users.noreply.github.com>
+Date:   2026-12-08
+
+    Add files via upload
+
+ nhathao200203/TV2_01_schema_danh_muc.sql | 49 ++++++++++++++++++
+ nhathao200203/TV2_kiem_thu.sql           | 85 ++++++++++++++++++++++++++++++
+ nhathao200203/TV2_thu_tuc_va_ham.sql     | 88 ++++++++++++++++++++++++++++++++
+ 3 files changed, 222 insertions(+)
+
+commit bd6a1260b396569abace4af03fa7161a9ee26c25
+Author: Võ Thị Thanh Ngân <vothithanhngan2k5@gmail.com>
+Date:   2026-12-08
+
+    TV1 (Võ Thị Thanh Ngân): dua lai ma nguon dang ky hoc phan va kiem thu
+
+ Carwyn05_ThanhNgan/TV1_kiem_thu.sql            | 140 +++++++++++++++++
+ Carwyn05_ThanhNgan/TV1_sp_dang_ky_hoc_phan.sql | 198 +++++++++++++++++++++++++
+ 2 files changed, 338 insertions(+)
+
+commit 865452b96733bfc45178b6df60ac48280db52ab0
+Author: Võ Thị Thanh Ngân <vothithanhngan2k5@gmail.com>
+Date:   2026-12-08
+
+    TV1 (Võ Thị Thanh Ngân): go thu muc de chinh sua
+
+ phan_cua_toi/TV1_kiem_thu.sql            | 140 ----------------------
+ phan_cua_toi/TV1_sp_dang_ky_hoc_phan.sql | 198 -------------------------------
+ 2 files changed, 338 deletions(-)
+
+commit 4f398e68101da1e37b10276410a3edfe99caaa54
+Author: Võ Thị Thanh Ngân <vothithanhngan2k5@gmail.com>
+Date:   2026-12-08
+
+    TV1 (Võ Thị Thanh Ngân): khoi tao nhat ky va ma nguon ca nhan 08/12
+
+ nhat_ky/TV1_VoThiThanhNgan.md            |  42 +++++++
+ phan_cua_toi/TV1_kiem_thu.sql            | 140 ++++++++++++++++++++++
+ phan_cua_toi/TV1_sp_dang_ky_hoc_phan.sql | 198 +++++++++++++++++++++++++++++++
+ 3 files changed, 380 insertions(+)
+
+commit 1e0ea265e10e5c99ba71e6c9d16eb3d90b92f151
+Author: Tô Thị Mai Linh <mlinh27112006@gmail.com>
+Date:   2026-12-08
+
+    TV5 (Tô Thị Mai Linh): khoi tao repo va nhat ky ngay 08/12
+
+ mlinh27112006-web/TV5_kiem_thu.sql                | 156 ++++++
+ mlinh27112006-web/TV5_view_truyvan_va_trigger.sql | 252 +++++++++
+ nhat_ky/HUONG_DAN_GIT.md                          |  33 ++
+ nhat_ky/NHAT_KY_CHUNG.md                          |  24 +
+ nhat_ky/README.md                                 |   9 +
+ nhat_ky/TV5_ToThiMaiLinh.md                       |  43 ++
+ nhom01.backup                                     | Bin 0 -> 61667 bytes
+ src/01_schema.sql                                 | 107 ++++
+ src/02_data.sql                                   | 211 ++++++++
+ src/03_queries_views.sql                          | 203 ++++++++
+ src/04_procedures.sql                             | 313 +++++++++++
+ src/05_functions.sql                              | 205 ++++++++
+ src/06_triggers.sql                               | 196 +++++++
+ src/07_tests.sql                                  | 605 ++++++++++++++++++++++
+ src/README.md                                     |  42 ++
+ 15 files changed, 2399 insertions(+)
