@@ -4,23 +4,19 @@
 - **Họ tên / MSSV:** Võ Thị Thanh Ngân – 3120223127
 - **Vai trò:** Thành viên 1
 - **Đối tượng phụ trách chính:** sp_dang_ky_hoc_phan; Chương 1–2 của báo cáo; Mục 5.1 (lập luận thứ tự kiểm tra); Mục 5.3 (đồng thời); Slide 1, 2, 3, 7
-- **Bắt đầu đẩy Git:** 08/12/2026   |   **Hạn cuối hoàn thành:** 19–20/12/2026   |   **Ngày thi:** 24/12/2026
+- **Bắt đầu đẩy Git:** 08/12/2026   |   **Hạn cuối theo kế hoạch:** 19–20/12/2026   |   **Ngày thi:** 24/12/2026
 
-## 1. Tiến độ theo đợt công việc
+## Tiến độ thực tế
 
-| Đợt | Thời gian | Công việc của cá nhân | Công việc chung của nhóm |
-|---|---|---|---|
-| 0 | 06/12 – 07/12/2026 | Tham gia khảo sát nghiệp vụ, đề xuất quy tắc kiểm tra 4 bước và nhận phân công nhiệm vụ. | Nhận đề tài DT04, thống nhất 13 quy tắc `R1..R13` và chốt phân công 6 thành viên. |
-| 1 | **08/12/2026** | Clone repo Git về máy cá nhân, cấu hình tài khoản Git và push nhật ký khởi động đợt 1. | Tạo repo GitHub chung, phân quyền 6 thành viên và bắt đầu đẩy Git. |
-| 2–3 | 10/12 – 15/12/2026 | Viết và push thủ tục `sp_dang_ky_hoc_phan` (Bước 0 khóa advisory lock theo SV, Bước 1–4 với mã lỗi `U0001–U0005`, quy tắc R13) lên `04_procedures.sql`. | Hoàn thiện lược đồ 8 bảng, dữ liệu 260 dòng, 7 truy vấn, 2 view, 3 thủ tục, 4 hàm, 3 trigger trên Git. |
-| 4 | 16/12 – 18/12/2026 | Viết ca kiểm thử thủ tục đăng ký (`07_tests.sql`), hoàn thiện Chương 1–2, Mục 5.1, 5.3 báo cáo và Slide 1, 2, 3, 7; push lên Git. | Chạy 43 ca kiểm thử ĐẠT, sao lưu `nhom01.backup`, hoàn thiện báo cáo PDF và Slide 12 trang. |
-| 5 | 20/12/2026 *(Hạn cuối)* | **20/12:** Rà soát lần cuối và commit/push nhật ký cá nhân hoàn chỉnh trước hạn cuối. | Quay video demo 15p, chốt lịch sử Git (`git_log.txt`) và đóng gói `NHOM01_DT04.zip` chuẩn bị thi `24/12`. |
+| Ngày | Công việc của cá nhân |
+|---|---|
+| 08/12/2026 | Khởi tạo nhật ký, đẩy mã nguồn thủ tục đăng ký học phần và kiểm thử lên Git. |
+| 23/12/2026 | Cập nhật thủ tục `sp_dang_ky_hoc_phan` và 8 ca kiểm thử trong thư mục cá nhân theo lược đồ 12 bảng (sau hạn kế hoạch). |
 
-### Chi tiết các mốc ngày thực hiện:
-- **Ngày 07/12/2026:** Khảo sát nghiệp vụ đăng ký học phần tín chỉ, thống nhất bộ 13 quy tắc `R1–R13` và bảng phân công với cả nhóm.
-- **Ngày 08/12/2026:** Bắt đầu làm Git — clone repository GitHub về máy cá nhân, cập nhật và push nhật ký cá nhân đợt 1.
-- **Ngày 14/12/2026:** Hoàn thiện và push mã nguồn thủ tục `sp_dang_ky_hoc_phan` (có Bước 0 `pg_advisory_xact_lock` theo sinh viên, kiểm tra 4 bước `U0001–U0004` và quy tắc R13 tối đa 25 tín chỉ/HK `U0005`).
-- **Ngày 17/12/2026:** Đẩy các ca kiểm thử của `sp_dang_ky_hoc_phan` vào `07_tests.sql`, hoàn thiện Chương 1–2, Mục 5.1, 5.3 báo cáo và Slide 1, 2, 3, 7.
-- **Ngày 20/12/2026 (Hạn cuối):** Kiểm tra lại toàn bộ phần mình đứng tên và push bản nhật ký cá nhân hoàn chỉnh lên Git.
+## Nội dung thủ tục phụ trách
 
-
+- Bước 0: khóa advisory lock theo sinh viên để các yêu cầu đăng ký của cùng một người chạy lần lượt.
+- Bước 1: kiểm tra sinh viên, lớp học phần, học kỳ, trùng môn và giới hạn 25 tín chỉ.
+- Bước 2: kiểm tra học phần học trước.
+- Bước 3: kiểm tra trùng lịch.
+- Bước 4: khóa dòng lớp học phần và kiểm tra sĩ số.
