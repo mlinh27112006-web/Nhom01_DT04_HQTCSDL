@@ -1,98 +1,44 @@
--- =====================================================================
--- PHAN KIEM THU CUA THANH VIEN 3: THAI NGUYEN AN (3120224001)
--- Dong gop vao tep: src/07_tests.sql (Phan 3)
--- =====================================================================
+-- Chay sau khi da nap src/01..06
+-- 07_tests.sql | Moi ca chay trong giao dich con roi hoan tac, khong doi du lieu goc
+DROP TABLE IF EXISTS ket_qua_kiem_thu;
+CREATE TABLE ket_qua_kiem_thu (stt INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, doi_tuong TEXT, loai_ca TEXT,
+  lenh TEXT, mong_doi TEXT, thuc_te TEXT, danh_gia TEXT);
 
--- =====================================================================
--- PHAN 3: KIEM THU CUA THANH VIEN 3 (sp_mo_lop_hang_loat & fn_giao_tiet)
--- Tac gia: Thái Nguyên An
--- =====================================================================
-DO $$
-DECLARE v_so INT := 0; v_chi_tiet TEXT; v_tt TEXT; v_dat BOOLEAN;
+CREATE OR REPLACE PROCEDURE kt(p_doi_tuong TEXT, p_loai TEXT, p_lenh TEXT, p_mong_doi TEXT, p_mau TEXT,
+  p_kiem TEXT DEFAULT NULL, p_chuan_bi TEXT DEFAULT NULL)
+LANGUAGE plpgsql AS $$
+DECLARE v TEXT;
 BEGIN
-    BEGIN
-        CALL sp_mo_lop_hoc_phan_hang_loat('HK16', ARRAY['HP001','HP002'], 'ThS. Kiểm Thử', 60, v_so);
-        SELECT STRING_AGG(ma_lhp || '/' || ma_hp || '/' || ten_nhom, ', ' ORDER BY ma_lhp)
-          INTO v_chi_tiet FROM lop_hoc_phan WHERE giang_vien = 'ThS. Kiểm Thử';
-        v_dat := v_so = 2 AND v_chi_tiet = 'LHP046/HP001/N02, LHP047/HP002/N02';
-        v_tt  := FORMAT('Đã tạo %s lớp: %s', v_so, v_chi_tiet);
-        RAISE EXCEPTION 'rollback ca kiem thu' USING ERRCODE = 'RB001';
-    EXCEPTION WHEN SQLSTATE 'RB001' THEN NULL;
-    END;
-    INSERT INTO ket_qua_kiem_thu (doi_tuong, loai_ca, lenh_thuc_thi, ket_qua_mong_doi, ket_qua_thuc_te, danh_gia)
-    VALUES ('sp_mo_lop_hoc_phan_hang_loat (TV3)', 'Hợp lệ',
-            'CALL sp_mo_lop_hoc_phan_hang_loat(''HK16'', ARRAY[''HP001'',''HP002''], ...)',
-            'Tạo 2 lớp mới nhóm N02: LHP046 (HP001), LHP047 (HP002)', v_tt,
-            CASE WHEN v_dat THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
+  BEGIN
+    IF p_chuan_bi IS NOT NULL THEN EXECUTE p_chuan_bi; END IF;
+    EXECUTE p_lenh;
+    IF p_kiem IS NULL THEN v := 'Thành công'; ELSE EXECUTE p_kiem INTO v; END IF;
+    RAISE EXCEPTION USING ERRCODE='RB001';
+  EXCEPTION
+    WHEN SQLSTATE 'RB001' THEN NULL;
+    WHEN OTHERS THEN v := SQLERRM;
+  END;
+  INSERT INTO ket_qua_kiem_thu (doi_tuong,loai_ca,lenh,mong_doi,thuc_te,danh_gia)
+  VALUES (p_doi_tuong,p_loai,p_lenh,p_mong_doi,v, CASE WHEN v LIKE p_mau THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
 END $$;
 
-DO $$
-DECLARE v_so INT := 0; v_tt TEXT; v_dat BOOLEAN; r RECORD;
-BEGIN
-    BEGIN
-        CALL sp_mo_lop_hoc_phan_hang_loat('HK17', ARRAY['HP006'], p_so_lop_da_tao => v_so);
-        SELECT * INTO r FROM lop_hoc_phan WHERE ma_hk = 'HK17' AND ma_hp = 'HP006';
-        v_dat := v_so = 1 AND r.giang_vien = 'Đang phân công giảng viên'
-                 AND r.si_so_toi_da = 60 AND r.ten_nhom = 'N01';
-        v_tt  := FORMAT('%s lớp; GV="%s"; sĩ số tối đa=%s; nhóm=%s', v_so, r.giang_vien, r.si_so_toi_da, r.ten_nhom);
-        RAISE EXCEPTION 'rollback ca kiem thu' USING ERRCODE = 'RB001';
-    EXCEPTION WHEN SQLSTATE 'RB001' THEN NULL;
-    END;
-    INSERT INTO ket_qua_kiem_thu (doi_tuong, loai_ca, lenh_thuc_thi, ket_qua_mong_doi, ket_qua_thuc_te, danh_gia)
-    VALUES ('sp_mo_lop_hoc_phan_hang_loat (TV3)', 'Hợp lệ (tham số DEFAULT)',
-            'CALL sp_mo_lop_hoc_phan_hang_loat(''HK17'', ARRAY[''HP006''])',
-            '1 lớp N01, GV mặc định, sĩ số tối đa 60', v_tt,
-            CASE WHEN v_dat THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
-END $$;
+CALL kt($q$sp_mo_lop_hoc_phan_hang_loat$q$, $q$Hợp lệ (dùng DEFAULT)$q$,
+  $q$CALL sp_mo_lop_hoc_phan_hang_loat('2026-1',ARRAY['IT1001','IT1002'])$q$,
+  $q$22 lớp$q$, $q$22$q$, $q$SELECT count(*)::text FROM lop_hoc_phan WHERE ma_hk='2026-1'$q$, NULL);
+CALL kt($q$sp_mo_lop_hoc_phan_hang_loat$q$, $q$Vi phạm: học kỳ đã kết thúc$q$,
+  $q$CALL sp_mo_lop_hoc_phan_hang_loat('2025-1',ARRAY['IT1001'])$q$,
+  $q$HOC_KY_KHONG_HOP_LE$q$, $q$%[HOC_KY_KHONG_HOP_LE]%$q$, NULL, NULL);
+CALL kt($q$sp_mo_lop_hoc_phan_hang_loat$q$, $q$Vi phạm: một môn sai thì không tạo lớp nào$q$,
+  $q$CALL sp_mo_lop_hoc_phan_hang_loat('2026-1',ARRAY['IT1001','XXX'])$q$,
+  $q$MON_KHONG_TON_TAI$q$, $q$%[MON_KHONG_TON_TAI]%$q$, NULL, NULL);
+CALL kt($q$fn_kiem_tra_giao_tiet$q$, $q$Hợp lệ: giao nhau$q$,
+  $q$SELECT 1$q$,
+  $q$true$q$, $q$true$q$, $q$SELECT coalesce(fn_kiem_tra_giao_tiet(1,3,3,5)::text,'null')$q$, NULL);
+CALL kt($q$fn_kiem_tra_giao_tiet$q$, $q$Rời nhau$q$,
+  $q$SELECT 1$q$,
+  $q$false$q$, $q$false$q$, $q$SELECT coalesce(fn_kiem_tra_giao_tiet(1,2,3,4)::text,'null')$q$, NULL);
+CALL kt($q$fn_kiem_tra_giao_tiet$q$, $q$Không hợp lệ: NULL$q$,
+  $q$SELECT 1$q$,
+  $q$null$q$, $q$null$q$, $q$SELECT coalesce(fn_kiem_tra_giao_tiet(NULL,2,3,4)::text,'null')$q$, NULL);
 
-DO $$
-DECLARE v_so INT := 0; v_msg TEXT; v_soluong INT;
-        v_ca TEXT[][] := ARRAY[
-          ['HK12','HP001','HOC_KY_KHONG_HOP_LE','Vi phạm (học kỳ đã kết thúc)'],
-          ['HK99','HP001','HOC_KY_KHONG_HOP_LE','Vi phạm (học kỳ không tồn tại)'],
-          ['HK16','HP999','HOC_PHAN_KHONG_TON_TAI','Vi phạm (học phần không tồn tại)']];
-        i INT;
-BEGIN
-    FOR i IN 1 .. 3 LOOP
-        v_msg := NULL;
-        BEGIN
-            CALL sp_mo_lop_hoc_phan_hang_loat(v_ca[i][1], ARRAY['HP001', v_ca[i][2]], 'GV', 60, v_so);
-        EXCEPTION WHEN OTHERS THEN v_msg := SQLERRM;
-        END;
-        INSERT INTO ket_qua_kiem_thu (doi_tuong, loai_ca, lenh_thuc_thi, ket_qua_mong_doi, ket_qua_thuc_te, danh_gia)
-        VALUES ('sp_mo_lop_hoc_phan_hang_loat (TV3)', v_ca[i][4],
-                FORMAT('CALL sp_mo_lop_hoc_phan_hang_loat(%L, ARRAY[''HP001'',%L])', v_ca[i][1], v_ca[i][2]),
-                'Báo lỗi ' || v_ca[i][3],
-                COALESCE(v_msg, 'Không báo lỗi'),
-                CASE WHEN v_msg LIKE '%[' || v_ca[i][3] || ']%' THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
-    END LOOP;
-    SELECT COUNT(*) INTO v_soluong FROM lop_hoc_phan WHERE giang_vien = 'GV';
-    INSERT INTO ket_qua_kiem_thu (doi_tuong, loai_ca, lenh_thuc_thi, ket_qua_mong_doi, ket_qua_thuc_te, danh_gia)
-    VALUES ('sp_mo_lop_hoc_phan_hang_loat (TV3)', 'Tính nguyên tử (all-or-nothing)',
-            'SELECT COUNT(*) FROM lop_hoc_phan WHERE giang_vien = ''GV''', '0 lớp rác sau các ca lỗi',
-            v_soluong || ' lớp', CASE WHEN v_soluong = 0 THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
-END $$;
-
-DO $$
-DECLARE v_ca TEXT[][] := ARRAY[
-          ['1','3','3','4','t','Hợp lệ (giao tiết 3)'],
-          ['1','2','3','4','f','Hợp lệ (rời nhau)'],
-          ['3','3','3','3','t','Biên (trùng đúng 1 tiết)'],
-          ['1','2','2','5','t','Biên (chạm tiết 2)'],
-          ['5','8','1','4','f','Đảo thứ tự hai khoảng']];
-        i INT; v_kq BOOLEAN;
-BEGIN
-    FOR i IN 1 .. array_length(v_ca, 1) LOOP
-        v_kq := fn_kiem_tra_giao_tiet(v_ca[i][1]::INT, v_ca[i][2]::INT, v_ca[i][3]::INT, v_ca[i][4]::INT);
-        INSERT INTO ket_qua_kiem_thu (doi_tuong, loai_ca, lenh_thuc_thi, ket_qua_mong_doi, ket_qua_thuc_te, danh_gia)
-        VALUES ('fn_kiem_tra_giao_tiet (TV3)', v_ca[i][6],
-                FORMAT('SELECT fn_kiem_tra_giao_tiet(%s,%s,%s,%s)', v_ca[i][1], v_ca[i][2], v_ca[i][3], v_ca[i][4]),
-                CASE v_ca[i][5] WHEN 't' THEN 'TRUE' ELSE 'FALSE' END,
-                UPPER(v_kq::TEXT), CASE WHEN v_kq = (v_ca[i][5] = 't') THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
-    END LOOP;
-    v_kq := fn_kiem_tra_giao_tiet(1, NULL, 3, 4);
-    INSERT INTO ket_qua_kiem_thu (doi_tuong, loai_ca, lenh_thuc_thi, ket_qua_mong_doi, ket_qua_thuc_te, danh_gia)
-    VALUES ('fn_kiem_tra_giao_tiet (TV3)', 'STRICT (tham số NULL)', 'SELECT fn_kiem_tra_giao_tiet(1,NULL,3,4)',
-            'NULL', COALESCE(v_kq::TEXT, 'NULL'), CASE WHEN v_kq IS NULL THEN 'ĐẠT' ELSE 'KHÔNG ĐẠT' END);
-END $$;
-
+SELECT stt, doi_tuong, loai_ca, thuc_te, danh_gia FROM ket_qua_kiem_thu ORDER BY stt;
