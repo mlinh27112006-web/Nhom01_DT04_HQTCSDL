@@ -22,4 +22,9 @@
 - **Ngày 15/12/2026:** Hoàn thiện và push `fn_kiem_tra_trung_lich` cùng `fn_goi_y_lop_hoc_phan` (`RETURNS TABLE`, `STABLE`) vào `05_functions.sql` trên Git.
 - **Ngày 17/12/2026:** Đẩy 5 ca kiểm thử vào `07_tests.sql`, hoàn thiện Mục 4.3 báo cáo (chuẩn hóa giải thích nhãn `STABLE`) và cập nhật Slide 9.
 - **Ngày 20/12/2026 (Hạn cuối):** Rà soát và push bản nhật ký cá nhân hoàn chỉnh lên Git.
+### Bổ sung ngày 23/12/2026
 
+- Cập nhật hai hàm của TV4 theo cấu trúc 12 bảng.
+- Cập nhật file TV4_hai_ham_CLO3.sql và TV4_kiem_thu.sql.
+- Đối chiếu src/05_functions.sql với bản nhóm trưởng cung cấp.
+- Push hai file SQL lên GitHub, commit af575c1.
