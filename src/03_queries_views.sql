@@ -1,203 +1,74 @@
--- =====================================================================
--- 03_queries_views.sql  |  Truy van nghiep vu & Khung nhin (CLO1)
--- Phan 1 (View thuong + Q1, Q2, Q3)           : Thanh vien 5
--- Phan 2 (Materialized View + Q4, Q5, Q6 de quy): Thanh vien 6 (Truong Hong Ngoc)
--- =====================================================================
-
--- ===================== PHAN 1: THANH VIEN 5 ============================
-
+-- 03_queries_views.sql
 -- Tac gia: Tô Thị Mai Linh
 CREATE OR REPLACE VIEW vw_thoi_khoa_bieu_sv AS
-SELECT
-    dk.ma_sv,
-    sv.ho_ten,
-    lhp.ma_hk,
-    lhp.ma_lhp,
-    hp.ma_hp,
-    hp.ten_hp,
-    hp.so_tin_chi,
-    lhp.ten_nhom,
-    lhp.giang_vien,
-    lh.thu_trong_tuan,
-    lh.tiet_bat_dau,
-    lh.tiet_ket_thuc,
-    lh.phong_hoc,
-    dk.trang_thai AS trang_thai_dk
-FROM dang_ky_hoc_phan dk
-JOIN sinh_vien sv      ON dk.ma_sv = sv.ma_sv
-JOIN lop_hoc_phan lhp  ON dk.ma_lhp = lhp.ma_lhp
-JOIN hoc_phan hp       ON lhp.ma_hp = hp.ma_hp
-JOIN hoc_ky hk         ON lhp.ma_hk = hk.ma_hk
-LEFT JOIN lich_hoc lh  ON lhp.ma_lhp = lh.ma_lhp
-WHERE dk.trang_thai = 'DA_DANG_KY'
-  AND hk.trang_thai = 'DANG_MO';
+SELECT d.mssv, sv.ho_ten, sv.ma_lop, d.ma_hk, d.ma_lhp, m.ma_mh, m.ten_mh, m.so_tin_chi,
+       gv.ho_ten AS giang_vien, lh.thu_trong_tuan, lh.tiet_bat_dau, lh.tiet_ket_thuc, lh.phong_hoc
+FROM dang_ky_hoc d
+JOIN sinh_vien sv ON sv.mssv = d.mssv
+JOIN mon_hoc m    ON m.ma_mh = d.ma_mh
+JOIN hoc_ky hk    ON hk.ma_hk = d.ma_hk
+JOIN lop_hoc_phan l ON l.ma_lhp = d.ma_lhp
+LEFT JOIN giang_vien gv ON gv.ma_gv = l.ma_gv
+LEFT JOIN lich_hoc lh   ON lh.ma_lhp = d.ma_lhp
+WHERE d.trang_thai = 'DA_DANG_KY' AND hk.trang_thai = 'DANG_MO';
 
--- Truy van 1 (JOIN nhieu bang + STRING_AGG)
-SELECT
-    lhp.ma_lhp,
-    hp.ma_hp,
-    hp.ten_hp,
-    hp.so_tin_chi,
-    k.ten_khoa,
-    lhp.giang_vien,
-    lhp.si_so_hien_tai || '/' || lhp.si_so_toi_da AS si_so,
-    STRING_AGG(
-        'Thứ ' || lh.thu_trong_tuan || ' (T' || lh.tiet_bat_dau || '-' || lh.tiet_ket_thuc || ', ' || lh.phong_hoc || ')',
-        '; ' ORDER BY lh.thu_trong_tuan, lh.tiet_bat_dau
-    ) AS lich_hoc_chi_tiet
-FROM lop_hoc_phan lhp
-JOIN hoc_phan hp      ON lhp.ma_hp = hp.ma_hp
-JOIN khoa k           ON hp.ma_khoa = k.ma_khoa
-LEFT JOIN lich_hoc lh ON lhp.ma_lhp = lh.ma_lhp
-WHERE lhp.ma_hk = 'HK16'
-  AND lhp.trang_thai = 'DANG_MO'
-GROUP BY lhp.ma_lhp, hp.ma_hp, hp.ten_hp, hp.so_tin_chi, k.ten_khoa, lhp.giang_vien, lhp.si_so_hien_tai, lhp.si_so_toi_da
-ORDER BY lhp.ma_lhp;
+-- Q1: JOIN nhieu bang + STRING_AGG
+SELECT l.ma_lhp, m.ten_mh, k.ten_khoa, gv.ho_ten AS giang_vien, l.si_so_hien_tai||'/'||l.si_so_toi_da AS si_so,
+       string_agg('Thứ '||lh.thu_trong_tuan||' (T'||lh.tiet_bat_dau||'-'||lh.tiet_ket_thuc||')', '; '
+                  ORDER BY lh.thu_trong_tuan) AS lich
+FROM lop_hoc_phan l
+JOIN mon_hoc m USING (ma_mh)
+JOIN giang_vien gv ON gv.ma_gv = l.ma_gv
+JOIN khoa k ON k.ma_khoa = gv.ma_khoa
+LEFT JOIN lich_hoc lh USING (ma_lhp)
+WHERE l.ma_hk = '2026-1'
+GROUP BY l.ma_lhp, m.ten_mh, k.ten_khoa, gv.ho_ten ORDER BY l.ma_lhp;
 
--- Truy van 2 (Truy van long NOT EXISTS)
-SELECT
-    sv.ma_sv,
-    sv.ho_ten,
-    sv.khoa_hoc,
-    k.ten_khoa,
-    sv.email
-FROM sinh_vien sv
-JOIN khoa k ON sv.ma_khoa = k.ma_khoa
-WHERE sv.trang_thai = 'DANG_HOC'
-  AND NOT EXISTS (
-      SELECT 1
-      FROM dang_ky_hoc_phan dk
-      JOIN lop_hoc_phan lhp ON dk.ma_lhp = lhp.ma_lhp
-      WHERE dk.ma_sv = sv.ma_sv
-        AND lhp.ma_hk = 'HK16'
-        AND dk.trang_thai = 'DA_DANG_KY'
-  )
-ORDER BY sv.ma_sv;
+-- Q2: truy van long NOT EXISTS
+SELECT sv.mssv, sv.ho_ten, lp.ten_lop, n.ten_nganh
+FROM sinh_vien sv JOIN lop lp USING (ma_lop) JOIN nganh n USING (ma_nganh)
+WHERE sv.trang_thai = 'Đang học'
+  AND NOT EXISTS (SELECT 1 FROM dang_ky_hoc d WHERE d.mssv = sv.mssv AND d.ma_hk = '2026-1'
+                  AND d.trang_thai = 'DA_DANG_KY')
+ORDER BY sv.mssv;
 
--- Truy van 3 (GROUP BY / HAVING)
-SELECT
-    k.ma_khoa,
-    k.ten_khoa,
-    COUNT(DISTINCT lhp.ma_lhp) AS so_lop_mo,
-    SUM(lhp.si_so_hien_tai)    AS tong_luot_dang_ky,
-    SUM(lhp.si_so_toi_da)      AS tong_chi_tieu,
-    ROUND(SUM(lhp.si_so_hien_tai)::NUMERIC / NULLIF(SUM(lhp.si_so_toi_da), 0) * 100, 2) AS ty_le_dang_ky_pct
-FROM khoa k
-JOIN hoc_phan hp      ON k.ma_khoa = hp.ma_khoa
-JOIN lop_hoc_phan lhp ON hp.ma_hp = lhp.ma_hp
-WHERE lhp.ma_hk = 'HK16'
-GROUP BY k.ma_khoa, k.ten_khoa
-HAVING SUM(lhp.si_so_hien_tai) >= 4
-ORDER BY tong_luot_dang_ky DESC;
-
--- ===================== PHAN 2: THANH VIEN 6 ============================
+-- Q3: GROUP BY / HAVING
+SELECT k.ma_khoa, k.ten_khoa, count(*) AS so_luot_dang_ky, count(DISTINCT d.mssv) AS so_sinh_vien
+FROM dang_ky_hoc d JOIN sinh_vien sv USING (mssv) JOIN lop USING (ma_lop)
+JOIN nganh USING (ma_nganh) JOIN khoa k USING (ma_khoa)
+WHERE d.ma_hk = '2026-1' AND d.trang_thai = 'DA_DANG_KY'
+GROUP BY k.ma_khoa, k.ten_khoa HAVING count(*) >= 1 ORDER BY so_luot_dang_ky DESC;
 
 -- Tac gia: Trương Hồng Ngọc
 DROP MATERIALIZED VIEW IF EXISTS mv_thong_ke_dang_ky_lhp;
 CREATE MATERIALIZED VIEW mv_thong_ke_dang_ky_lhp AS
-SELECT
-    lhp.ma_hk,
-    k.ma_khoa,
-    k.ten_khoa,
-    lhp.ma_lhp,
-    hp.ma_hp,
-    hp.ten_hp,
-    lhp.si_so_hien_tai,
-    lhp.si_so_toi_da,
-    (lhp.si_so_toi_da - lhp.si_so_hien_tai) AS so_cho_con_lai,
-    ROUND((lhp.si_so_hien_tai::NUMERIC / lhp.si_so_toi_da) * 100, 2) AS ty_le_lap_day_pct
-FROM lop_hoc_phan lhp
-JOIN hoc_phan hp ON lhp.ma_hp = hp.ma_hp
-JOIN khoa k      ON hp.ma_khoa = k.ma_khoa
-WITH DATA;
+SELECT l.ma_hk, l.ma_lhp, m.ma_mh, m.ten_mh, l.si_so_hien_tai, l.si_so_toi_da,
+       l.si_so_toi_da - l.si_so_hien_tai AS so_cho_con_lai,
+       round(l.si_so_hien_tai * 100.0 / l.si_so_toi_da, 2) AS ty_le_lap_day_pct
+FROM lop_hoc_phan l JOIN mon_hoc m USING (ma_mh);
+CREATE UNIQUE INDEX idx_mv_thong_ke_lhp ON mv_thong_ke_dang_ky_lhp(ma_lhp);
 
-CREATE UNIQUE INDEX idx_mv_thong_ke_lhp_pk ON mv_thong_ke_dang_ky_lhp(ma_lhp);
--- Luu y: MV la ban chup tai thoi diem tao. Sau khi dang ky/huy, can chay
---   REFRESH MATERIALIZED VIEW CONCURRENTLY mv_thong_ke_dang_ky_lhp;
--- (xem ca kiem thu do tre MV trong 07_tests.sql).
-
--- Truy van 4a (Phep toan tap hop EXCEPT)
-SELECT hp.ma_hp, hp.ten_hp
-FROM hoc_phan hp
-WHERE hp.ma_khoa = 'K01'
-EXCEPT
-SELECT hp.ma_hp, hp.ten_hp
-FROM lop_hoc_phan lhp
-JOIN hoc_phan hp ON lhp.ma_hp = hp.ma_hp
-WHERE lhp.ma_hk = 'HK16'
-ORDER BY ma_hp;
-
--- Truy van 4b (Phep toan tap hop INTERSECT)
-SELECT sv.ma_sv, sv.ho_ten
-FROM sinh_vien sv
-WHERE sv.ma_sv IN (
-    SELECT dk.ma_sv FROM dang_ky_hoc_phan dk WHERE dk.trang_thai = 'DA_DAT'
-    INTERSECT
-    SELECT dk.ma_sv
-    FROM dang_ky_hoc_phan dk
-    JOIN lop_hoc_phan lhp ON dk.ma_lhp = lhp.ma_lhp
-    WHERE lhp.ma_hk = 'HK16' AND dk.trang_thai = 'DA_DANG_KY'
-)
-ORDER BY sv.ma_sv;
-
--- Truy van 5 (CTE + Ham cua so DENSE_RANK)
-WITH diem_tich_luy AS (
-    SELECT
-        sv.ma_sv,
-        sv.ho_ten,
-        sv.ma_khoa,
-        COUNT(*) AS so_mon_dat,
-        SUM(hp.so_tin_chi) AS tong_tin_chi,
-        ROUND(SUM(dk.diem_tong_ket * hp.so_tin_chi) / SUM(hp.so_tin_chi), 2) AS dtb_tich_luy
-    FROM dang_ky_hoc_phan dk
-    JOIN sinh_vien sv     ON dk.ma_sv = sv.ma_sv
-    JOIN lop_hoc_phan lhp ON dk.ma_lhp = lhp.ma_lhp
-    JOIN hoc_phan hp      ON lhp.ma_hp = hp.ma_hp
-    WHERE dk.trang_thai = 'DA_DAT' AND dk.diem_tong_ket IS NOT NULL
-    GROUP BY sv.ma_sv, sv.ho_ten, sv.ma_khoa
-)
-SELECT
-    k.ten_khoa,
-    d.ma_sv,
-    d.ho_ten,
-    d.so_mon_dat,
-    d.tong_tin_chi,
-    d.dtb_tich_luy,
-    DENSE_RANK() OVER (PARTITION BY d.ma_khoa ORDER BY d.dtb_tich_luy DESC) AS hang_trong_khoa
-FROM diem_tich_luy d
-JOIN khoa k ON d.ma_khoa = k.ma_khoa
-ORDER BY d.ma_khoa, hang_trong_khoa, d.ma_sv;
-
--- Truy van 6 (Truy van de quy WITH RECURSIVE liet ke chuoi hoc phan hoc truoc - DT04)
-WITH RECURSIVE chuoi_hoc_phan_truoc (
-    ma_hp_dich, ten_hp_dich, ma_hp_tien_quyet, ten_hp_tien_quyet, cap_do, lo_trinh
-) AS (
-    SELECT
-        hp_dich.ma_hp,
-        hp_dich.ten_hp,
-        hp_truoc.ma_hp,
-        hp_truoc.ten_hp,
-        1,
-        (hp_truoc.ma_hp || ' -> ' || hp_dich.ma_hp)::TEXT
-    FROM hoc_phan_truoc hpt
-    JOIN hoc_phan hp_dich  ON hpt.ma_hp = hp_dich.ma_hp
-    JOIN hoc_phan hp_truoc ON hpt.ma_hp_truoc = hp_truoc.ma_hp
-    WHERE hp_dich.ma_hp IN ('HP005', 'HP013')
-
-    UNION ALL
-
-    SELECT
-        cte.ma_hp_dich,
-        cte.ten_hp_dich,
-        hp_sau.ma_hp,
-        hp_sau.ten_hp,
-        cte.cap_do + 1,
-        (hp_sau.ma_hp || ' -> ' || cte.lo_trinh)::TEXT
-    FROM chuoi_hoc_phan_truoc cte
-    JOIN hoc_phan_truoc hpt ON cte.ma_hp_tien_quyet = hpt.ma_hp
-    JOIN hoc_phan hp_sau    ON hpt.ma_hp_truoc = hp_sau.ma_hp
-    WHERE cte.cap_do < 10
-)
-SELECT DISTINCT *
-FROM chuoi_hoc_phan_truoc
-ORDER BY ma_hp_dich, cap_do, ma_hp_tien_quyet;
+-- Q4a: EXCEPT - mon co hoc phan hoc truoc nhung chua mo lop o 2026-1
+SELECT ma_mh FROM hoc_phan_truoc EXCEPT SELECT ma_mh FROM lop_hoc_phan WHERE ma_hk='2026-1' ORDER BY ma_mh;
+-- Q4b: INTERSECT - sinh vien vua co mon da dat, vua dang hoc ky nay
+SELECT mssv FROM dang_ky_hoc JOIN diem USING (ma_dk) WHERE diem_tk >= 5
+INTERSECT
+SELECT mssv FROM dang_ky_hoc WHERE ma_hk='2026-1' AND trang_thai='DA_DANG_KY'
+ORDER BY mssv;
+-- Q5: CTE + DENSE_RANK - diem tich luy, xep hang trong lop
+WITH tl AS (
+  SELECT sv.ma_lop, sv.mssv, sv.ho_ten, sum(m.so_tin_chi) AS tin_chi,
+         round(sum(di.diem_tk*m.so_tin_chi)/sum(m.so_tin_chi), 2) AS dtb
+  FROM dang_ky_hoc d JOIN diem di USING (ma_dk) JOIN mon_hoc m USING (ma_mh) JOIN sinh_vien sv USING (mssv)
+  WHERE di.diem_tk >= 5 GROUP BY sv.ma_lop, sv.mssv, sv.ho_ten)
+SELECT *, dense_rank() OVER (PARTITION BY ma_lop ORDER BY dtb DESC) AS hang FROM tl ORDER BY ma_lop, hang, mssv;
+-- Q6: WITH RECURSIVE - chuoi hoc phan hoc truoc (trong tam DT04)
+WITH RECURSIVE chuoi(ma_dich, ma_truoc, bat_buoc, cap_do, lo_trinh) AS (
+  SELECT ma_mh, ma_mh_truoc, bat_buoc_dat, 1, (ma_mh_truoc||' -> '||ma_mh)::text
+  FROM hoc_phan_truoc WHERE ma_mh IN ('IT3001','IT4001')
+  UNION ALL
+  SELECT c.ma_dich, h.ma_mh_truoc, h.bat_buoc_dat, c.cap_do+1, h.ma_mh_truoc||' -> '||c.lo_trinh
+  FROM chuoi c JOIN hoc_phan_truoc h ON h.ma_mh = c.ma_truoc
+  WHERE c.cap_do < 10)
+SELECT c.*, m.ten_mh AS ten_mon_truoc FROM chuoi c JOIN mon_hoc m ON m.ma_mh = c.ma_truoc
+ORDER BY ma_dich, cap_do, ma_truoc;
